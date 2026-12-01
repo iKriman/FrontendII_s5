@@ -1,18 +1,20 @@
 {
-  "name": "rumbo-viajes-s5",
-  "version": "5.0.0",
+  "name": "rumbo-viajes-s6",
+  "version": "6.0.0",
   "private": true,
   "type": "module",
   "scripts": {
     "dev": "vite",
     "start": "vite",
     "build": "vite build",
-    "build:pages": "vite build --base=/FrontendII_s5/ --outDir docs",
+    "build:pages": "vite build --base=/pruebas-unitarias-ignacio-kriman-PFY2202/ --outDir docs",
     "preview": "vite preview",
-    "test": "node --test",
+    "test": "jest --runInBand",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "mock:init": "msw init public --save"
+    "mock:init": "msw init public --save",
+    "test:coverage": "jest --runInBand --coverage",
+    "test:watch": "jest --watch"
   },
   "dependencies": {
     "react": "^19.0.0",
@@ -27,7 +29,16 @@
     "tailwindcss": "^4.0.0",
     "vite": "^7.0.0",
     "prettier": "3.9.10",
-    "msw": "^2.0.0"
+    "msw": "^2.0.0",
+    "jest": "^30.2.0",
+    "babel-jest": "^30.2.0",
+    "jest-environment-jsdom": "^30.2.0",
+    "@babel/core": "^7.28.0",
+    "@babel/preset-env": "^7.28.0",
+    "@babel/preset-react": "^7.27.1",
+    "@testing-library/react": "^16.3.0",
+    "@testing-library/dom": "^10.4.1",
+    "@testing-library/jest-dom": "^6.9.1"
   },
   "engines": {
     "node": ">=22.12.0"

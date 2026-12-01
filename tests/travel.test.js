@@ -1,5 +1,6 @@
-import test from 'node:test';
+/** @jest-environment node */
 import assert from 'node:assert/strict';
+const equalValues = (actual, expected) => expect(actual).toEqual(expected);
 import { validateSearch, nightCount, DEFAULT_SEARCH, planTotal } from '../src/lib/travel.js';
 import { normalize } from '../src/lib/format.js';
 import { selectOption, tripPath } from '../src/lib/plan.js';
@@ -9,7 +10,7 @@ import { graphql } from 'graphql';
 const search = { ...DEFAULT_SEARCH };
 const args = { ...search, travelers: 2, destinationId: 'san-pedro' };
 test('fechas reales, ventana del catálogo y viajeros enteros', () => {
-  assert.deepEqual(validateSearch(search), {});
+  equalValues(validateSearch(search), {});
   for (const departureDate of ['2027-02-30', '2026-12-31', '2027-04-01', 'incorrecta'])
     assert.ok(validateSearch({ ...search, departureDate }).departureDate);
   assert.ok(validateSearch({ ...search, returnDate: search.departureDate }).returnDate);
@@ -21,15 +22,15 @@ test('fechas reales, ventana del catálogo y viajeros enteros', () => {
 });
 test('disponibilidad según viajeros y destino sin resultados', () => {
   const options = resolveOptions({ ...args, travelers: 3 });
-  assert.deepEqual(
+  equalValues(
     options.flights.map((x) => x.available),
     [true, false, false],
   );
-  assert.deepEqual(
+  equalValues(
     options.hotels.map((x) => x.available),
     [true, false, false],
   );
-  assert.deepEqual(resolveOptions({ ...args, destinationId: 'rapa-nui' }).flights, []);
+  equalValues(resolveOptions({ ...args, destinationId: 'rapa-nui' }).flights, []);
   assert.throws(() => resolveOptions({ ...args, destinationId: 'inexistente' }), /destino/);
 });
 test('selecciones inmutables, total por persona y habitación, cambio de fechas', () => {
@@ -38,7 +39,7 @@ test('selecciones inmutables, total por persona y habitación, cambio de fechas'
   const first = selectOption(null, dest, search, 'flight', options.flights[0]);
   const before = structuredClone(first);
   const complete = selectOption(first, dest, search, 'hotel', options.hotels[0]);
-  assert.deepEqual(first, before);
+  equalValues(first, before);
   const totals = planTotal(complete);
   assert.equal(totals.total, 139990 * 2 + 65990 * 5);
   assert.equal(totals.nights, 5);

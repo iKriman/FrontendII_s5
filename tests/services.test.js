@@ -1,5 +1,6 @@
-import test, { after } from 'node:test';
+/** @jest-environment node */
 import assert from 'node:assert/strict';
+const equalValues = (actual, expected) => expect(actual).toEqual(expected);
 import { setupServer } from 'msw/node';
 import { createHandlers } from '../src/mocks/handlers.js';
 import { getDestinations } from '../src/api/rest.js';
@@ -7,8 +8,9 @@ import { createDestinationResource } from '../src/api/destinations.js';
 import { createApollo, TRAVEL_OPTIONS } from '../src/api/graphql.js';
 const base = 'http://localhost/FrontendII_s5/';
 const server = setupServer(...createHandlers(base, { latency: 0 }));
-server.listen({ onUnhandledRequest: 'error' });
-after(() => server.close());
+beforeAll(() => server.listen({ onUnhandledRequest: 'error' }));
+afterEach(() => server.resetHandlers());
+afterAll(() => server.close());
 const config = { url: base + 'api/destinations' };
 const variables = {
   destinationId: 'san-pedro',
@@ -25,7 +27,7 @@ test('REST funciona bajo la ruta de GitHub Pages y no expone precios de vuelos',
 test('REST diferencia error HTTP, red, vacío y recuperación', async () => {
   await assert.rejects(getDestinations({ ...config, scenario: 'rest-500' }), /consultar/);
   await assert.rejects(getDestinations({ ...config, scenario: 'network' }), /conectar/);
-  assert.deepEqual(await getDestinations({ ...config, scenario: 'rest-empty' }), []);
+  equalValues(await getDestinations({ ...config, scenario: 'rest-empty' }), []);
   const once = { ...config, scenario: 'rest-once' };
   await assert.rejects(getDestinations(once));
   assert.equal((await getDestinations(once)).length, 6);
