@@ -1,0 +1,9 @@
+node_modules/
+dist/
+docs/
+package-lock.json
+public/mockServiceWorker.js
+
+coverage/
+cypress/videos/
+cypress/screenshots/
