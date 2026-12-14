@@ -1,6 +1,6 @@
 # FitTrack — Semana 8
 
-**Ignacio Kriman · Desarrollo Frontend II (PFY2202) · Evaluación sumativa**
+**Ignacio Kriman · Desarrollo Frontend II · Evaluación sumativa**
 
 Aplicación React para explorar entrenamientos y registrar un plan personal. Los datos y las calorías son ficticios y tienen fines educativos; no son recomendaciones médicas ni mediciones reales.
 
@@ -49,12 +49,3 @@ Jest mide todos los módulos JS/JSX de src, incluido el punto de entrada. Umbral
 
 ESLint incluye reglas recomendadas de JavaScript, JSX y React Hooks. Prettier mantiene la presentación del código. No se incluyen dependencias, resultados inventados ni capturas ajenas al proyecto.
 
-## Entrega GitHub
-
-Repositorio: `fitness-ignacio-kriman-PFY2202`. Crear el repositorio y subir el contenido de esta carpeta, incluido el lockfile generado por npm. El workflow ejecuta lint, cobertura, build y Cypress. No publicar datos personales adicionales.
-
-Para GitHub Pages, configurar Pages con GitHub Actions o publicar `docs` tras ejecutar `npm run build:pages`. La base de Vite se configura mediante `.env.production.local` con `VITE_BASE_PATH=/fitness-ignacio-kriman-PFY2202/` cuando se publica bajo esa ruta; para localhost o dominio raíz dejar `/`. HashRouter evita errores al recargar rutas internas. Servir la aplicación por localhost o HTTPS para MSW.
-
-## Evidencias
-
-Ver `evidencias/README.md`. Los resultados de ejecución todavía deben verificarse en un entorno con dependencias instaladas.
