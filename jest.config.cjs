@@ -1,13 +1,11 @@
 module.exports = {
-  testEnvironment: '<rootDir>/tests/config/browser-environment.cjs',
+  testEnvironment: '<rootDir>/tests/environment.cjs',
   testEnvironmentOptions: { url: 'http://localhost/' },
-  testMatch: ['<rootDir>/tests/**/*.test.[jt]s?(x)'],
   transform: { '^.+\\.[cm]?[jt]sx?$': 'babel-jest' },
   transformIgnorePatterns: [],
-  setupFilesAfterEnv: ['<rootDir>/tests/config/setup.cjs'],
+  setupFilesAfterEnv: ['<rootDir>/tests/setup.cjs'],
   collectCoverageFrom: ['src/**/*.{js,jsx}'],
-  coverageReporters: ['text', 'html', 'json-summary', 'lcov'],
-  coverageThreshold: { global: { statements: 70, functions: 70, lines: 70 } },
-  clearMocks: true,
+  coverageReporters: ['text', 'html', 'json-summary'],
+  coverageThreshold: { global: { statements: 90, functions: 90, lines: 90 } },
   testTimeout: 15000,
 };

@@ -1,10 +1,8 @@
 node_modules/
 dist/
+coverage/
+coverage-e2e/
+cypress/screenshots/
+cypress/videos/
 .env
 *.local
-
-coverage/
-cypress/videos/
-cypress/screenshots/
-
-*.log

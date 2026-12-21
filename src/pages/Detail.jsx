@@ -1,14 +1,50 @@
-import { useCallback } from 'react';
-import { Link, useParams } from 'react-router-dom';
-import Intro from '../components/Intro';
-import ResourceState from '../components/ResourceState';
-import { getWorkout } from '../api/workouts';
-import { useResource } from '../lib/useResource';
-export default function Detail({ plan, onAdd }) {
-    const { id } = useParams();
-    const loader = useCallback(() => getWorkout(id), [id]);
-    const resource = useResource(loader);
-    const item = resource.data;
-    const added = plan.some((entry) => entry.id === id);
-    return <><Link to="/">← Volver al catálogo</Link><ResourceState resource={resource}>{item ? <><Intro eyebrow={item.category} title={item.title}>Nivel {item.level} · {item.duration} minutos · {item.calories} kcal estimadas</Intro><section className="panel"><h2>Ejercicios</h2><table><thead><tr><th scope="col">Ejercicio</th><th scope="col">Repeticiones / duración</th></tr></thead><tbody>{item.exercises.map((exercise) => <tr key={exercise.name}><td>{exercise.name}</td><td>{exercise.reps}</td></tr>)}</tbody></table><div className="actions"><button disabled={added} onClick={() => onAdd(item)}>{added ? 'Añadido a mi plan' : 'Añadir a mi plan'}</button><Link to="/mi-plan">Ir a mi plan →</Link></div></section></> : <p className="notice">Entrenamiento no encontrado.</p>}</ResourceState></>;
+import { Link, useParams } from 'react-router';
+import { useResource } from '../store/useResource';
+import Resource from '../components/Resource';
+import LoanTable from '../components/LoanTable';
+export default function Detail({ kind }) {
+  const { id } = useParams();
+  const resource = useResource(kind, id);
+  const item = resource.data;
+  return (
+    <>
+      <Link
+        to={kind === 'book' ? '/' : '/usuarios'}
+        className="mb-5 inline-block text-sm text-emerald-800"
+      >
+        ← Volver al listado
+      </Link>
+      <Resource resource={resource}>
+        {item ? (
+          <>
+            <section className="panel mb-5">
+              <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-emerald-700">
+                {kind === 'book' ? item.genre : 'Ficha de usuario'}
+              </p>
+              <h1 className="text-3xl font-bold text-emerald-950">
+                {kind === 'book' ? item.title : item.name}
+              </h1>
+              {kind === 'book' && (
+                <>
+                  <p className="mt-2 text-stone-600">
+                    {item.author} · ISBN {item.isbn}
+                  </p>
+                  <p className="mt-3 font-semibold">
+                    {item.available} disponibles · {item.borrowed} prestadas · {item.copies} en
+                    total
+                  </p>
+                </>
+              )}
+            </section>
+            <section className="panel">
+              <h2 className="mb-4 text-xl font-bold">Historial de préstamos</h2>
+              <LoanTable kind={kind} loans={item.loans} />
+            </section>
+          </>
+        ) : (
+          <p className="panel">Registro no encontrado.</p>
+        )}
+      </Resource>
+    </>
+  );
 }

@@ -1,5 +1,0 @@
-Verificación realizada durante la preparación:
-- Node.js v22.16.0: comprobación de lógica de plan (alta, duplicados, completar, resumen, persistencia y eliminar) aprobada.
-- Análisis sintáctico JS/JSX mediante TypeScript: sin errores de análisis.
-- No se ejecutó Jest, Cypress, Vite, ESLint ni Prettier: el entorno no resuelve registry.npmjs.org.
-- No hay cobertura medida ni capturas reales todavía.

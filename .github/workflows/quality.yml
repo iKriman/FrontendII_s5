@@ -1,23 +1,25 @@
 name: Calidad frontend
-on: [push, pull_request]
+on: [push, pull_request, workflow_dispatch]
 jobs:
-  quality:
+  test:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: npm install
+      - run: npm ci
+      - run: npm run format:check
       - run: npm run lint
       - run: npm run test:coverage
       - run: npm run build
+      - run: npx cypress install
       - run: npm run test:e2e
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: evidencias-calidad
+          name: informes-de-pruebas
           path: |
             coverage/
+            coverage-e2e/
             cypress/screenshots/
-            cypress/videos/

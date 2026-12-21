@@ -1,60 +1,66 @@
-# FitTrack — Semana 8
+# Lecturas para Todos — Evaluación Final Transversal
 
-**Ignacio Kriman · Desarrollo Frontend II (PFY2202) · Evaluación sumativa**
+Ignacio Kriman · Desarrollo Frontend II (PFY2202) · Semana 9.
 
-Aplicación React para explorar entrenamientos y registrar un plan personal. Los datos y las calorías son ficticios y tienen fines educativos; no son recomendaciones médicas ni mediciones reales.
+Aplicación de consulta de una biblioteca, sin autenticación ni operaciones de creación, edición o eliminación. Los usuarios, préstamos, existencias e identificadores son datos demostrativos.
 
-## Instalación y ejecución
+## Instalar y ejecutar
 
-Requiere Node.js 22.12 o superior y npm. Desde la raíz:
+Node.js 22.12 o posterior. En la carpeta del proyecto:
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
-Abrir la URL de Vite. MSW inicializa el service worker antes del renderizado. No se necesita servidor externo ni credenciales. La instalación regenera el worker oficial de la versión instalada.
+Abrir la URL de Vite. MSW debe iniciarse antes de renderizar el sistema; no se necesita backend externo. Localhost o HTTPS son necesarios para el service worker.
 
-## Funcionalidades y arquitectura
+## Funciones
 
-- Catálogo REST: `GET api/workouts`, búsqueda y categoría; título, duración y nivel.
-- Detalle GraphQL: `POST graphql`, operación `WorkoutDetail($id: ID!)`; ejercicios, repeticiones y calorías estimadas. Se usa fetch con el protocolo GraphQL (no requiere Apollo).
-- Mi plan: alta sin duplicados, marcar/desmarcar como realizado, eliminar, estadísticas y persistencia en localStorage.
-- HashRouter, rutas dinámicas, 404, navegación activa, enlace de salto, foco y diseño adaptable.
-- `src/pages`: vistas; `src/components`: piezas reutilizables; `src/api`: clientes HTTP; `src/mocks`: datos centralizados y handlers MSW; `src/lib`: lógica y hook de carga.
-- Los mismos handlers REST/GraphQL se emplean en navegador y en Jest mediante setupServer. El almacenamiento local no es una API remota.
+- Catálogo con género, búsqueda por título, autor o ISBN y límite de diez por género, incluso cuando se selecciona Todos.
+- Disponibilidad, ejemplares prestados, título, autor, ISBN y nombres de lectores actuales.
+- Detalle de libro e historial de préstamos (fecha inicial, devolución prevista y real).
+- Listado de usuarios y ficha individual con libros solicitados y sus fechas.
+- Navegación con HashRouter, búsqueda y género compartidos mediante Redux Toolkit, estados de carga, error y reintento, ruta 404, foco y navegación accesible.
+- La interfaz se adapta a pantallas pequeñas con Tailwind CSS. Las tablas permiten desplazamiento horizontal sin desbordar toda la página.
 
-## Calidad
+## Arquitectura
+
+- `src/App.jsx`: rutas.
+- `src/components`: layout, estados de servicio y tabla reutilizable.
+- `src/pages`: catálogo, usuarios y detalle.
+- `src/store`: Redux Toolkit, estado de solicitudes, filtros y protección contra respuestas antiguas mediante identificadores de solicitud.
+- `src/api`: clientes Fetch. Traduce errores de conexión, HTTP, JSON y GraphQL.
+- `src/mocks`: datos y manejadores MSW comunes al navegador y Jest.
+
+REST: GET api/books y GET api/users. GraphQL: POST graphql con operaciones BookDetail y UserDetail, variables id. Los préstamos activos determinan las copias disponibles y sus lectores.
+
+## Calidad y pruebas
 
 ```bash
-npm run format
+npm run format:check
 npm run lint
 npm run test:coverage
 npm run build
 npm run test:e2e
 ```
 
-`test:e2e` arranca Vite y ejecuta Cypress automáticamente; detener cualquier servidor que ocupe el puerto 5173. Para modo interactivo, iniciar `npm run dev` y en otra terminal ejecutar `npm run e2e:open`.
+Cerrar Vite antes de test:e2e; el comando inicia y detiene el servidor automáticamente. Para modo interactivo: npm run dev:e2e y, en otra terminal, npm run e2e:open.
 
-Jest mide todos los módulos JS/JSX de src, incluido el punto de entrada. Umbral obligatorio: 70% en statements, functions y lines. Objetivo de la pauta: 90%. No se declara cobertura real hasta ejecutar las pruebas. El reporte HTML se encuentra en `coverage/index.html`. El resumen JSON está en `coverage/coverage-summary.json`.
+Jest/RTL: 16 casos, cubren API, contratos inválidos, red, recuperación, detalles, filtros, navegación, fechas, estado vacío, usuarios, foco y respuestas tardías. Umbral 90% en sentencias, funciones y líneas. El informe HTML está en coverage/index.html.
 
-### Matriz de pruebas
+Cypress: cinco casos, cubren filtro, detalle, navegación entre libro/usuario, fechas de devolución, diseño móvil y ruta desconocida. Vite instrumenta el código con Istanbul en modo e2e; Cypress reúne contadores de ejecución y escribe el informe en coverage-e2e/index.html y coverage-e2e/coverage-summary.json. El umbral de líneas debe superar 50%. No se confunde cantidad de casos con cobertura.
 
-| Suite | Escenarios |
-| --- | --- |
-| app.test.jsx | Catálogo, filtros, detalle, plan, persistencia, errores y reintentos, vacío, 404, almacenamiento y navegación |
-| plan.test.js | Alta, duplicados, progreso, eliminar, datos corruptos, almacenamiento inaccesible |
-| api.test.js | Contratos REST, GraphQL, errores HTTP |
-| fitness.cy.js | Búsqueda, detalle, completar y persistir, eliminar, móvil y 404 |
+## Resultados comprobados y pendientes
 
-ESLint incluye reglas recomendadas de JavaScript, JSX y React Hooks. Prettier mantiene la presentación del código. No se incluyen dependencias, resultados inventados ni capturas ajenas al proyecto.
+Jest: 16 pruebas aprobadas, 96,32% sentencias, 96,72% funciones, 95,79% líneas y 98,75% ramas. ESLint, Prettier y compilación comprobados. La carpeta evidencias contiene capturas reales de Chromium, informe Jest y medición independiente en navegador. La descarga del ejecutable de Cypress fue bloqueada por HTTP 403 en el entorno de preparación; Cypress debe ejecutarse en un entorno con su binario instalado. La medición independiente del navegador no sustituye el informe Cypress solicitado.
 
-## Entrega GitHub
+## GitHub Pages y entrega
 
-Repositorio: `fitness-ignacio-kriman-PFY2202`. Crear el repositorio y subir el contenido de esta carpeta, incluido el lockfile generado por npm. El workflow ejecuta lint, cobertura, build y Cypress. No publicar datos personales adicionales.
+Crear repositorio público biblioteca-ignacio-kriman-PFY2202. Subir los archivos del ZIP, sin node_modules ni informes generados. En Settings → Pages → Source seleccionar GitHub Actions. Ejecutar el workflow Publicar biblioteca en GitHub Pages. La base Vite es relativa en producción y se puede parametrizar con VITE_BASE_PATH. El workflow de calidad no bloquea la publicación. Compartir el enlace público y la URL del repositorio.
 
-Para GitHub Pages, configurar Pages con GitHub Actions o publicar `docs` tras ejecutar `npm run build:pages`. La base de Vite se configura mediante `.env.production.local` con `VITE_BASE_PATH=/fitness-ignacio-kriman-PFY2202/` cuando se publica bajo esa ruta; para localhost o dominio raíz dejar `/`. HashRouter evita errores al recargar rutas internas. Servir la aplicación por localhost o HTTPS para MSW.
+La guía del examen solicita un HTML con el nombre Semana1 aunque la evaluación sea semana 9. Se incluye una copia del HTML de entrada con el nombre solicitado; depende de los demás recursos React y debe entregarse junto al código fuente. La aplicación se ejecuta mediante Vite.
 
-## Evidencias
+Consultar GUION-KALTURA.md para grabar la presentación de funcionamiento, integraciones y pruebas. No se incluye un video grabado ni publicación remota.
 
-Ver `evidencias/README.md`. Los resultados de ejecución todavía deben verificarse en un entorno con dependencias instaladas.
+Medición independiente de navegador (Chromium): 87,50% sentencias, 93,44% funciones, 89,07% líneas y 82,50% ramas. Se verificaron filtros, detalle, relaciones libro-usuario, fechas y ausencia de desbordamiento horizontal a 390 px. No corresponde a una ejecución de Cypress.
